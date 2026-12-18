@@ -26,7 +26,7 @@ function mrd_handle_add_attendee(): void {
 		'name'       => $name,
 		'email'      => sanitize_email( wp_unslash( $_POST['attendee_email'] ?? '' ) ),
 		'ticket'     => $ticket,
-		'volunteer'  => (bool) $_POST['volunteer'],
+		'volunteer'  => ! empty( $_POST['volunteer'] ),
 		'checked_in' => false,
 	);
 
